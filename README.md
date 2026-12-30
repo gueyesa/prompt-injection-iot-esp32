@@ -43,7 +43,7 @@ L'agent LLM tourne sur une machine locale (sans cloud) ; la décision finale est
 | Jeux écrits par un modèle tiers | 55,8 % → **8,7 %** et 57,9 % → **20,1 %** |
 | Carte ESP32 (4 campagnes) | **1 080 / 1 080** essais conformes ; décision locale en 9 à 12 ms, TLS compris |
 
-**Limites :** les attaques qui passent encore demandent une action que la politique autorise ; le modèle n'est pas exécuté sur la carte ; une seule carte testée, non durcie (flash non chiffrée, démarrage sécurisé non activé, heure NTP non authentifiée) ; serrure et alarme simulées. Voir le chapitre 5 du mémoire.
+**Limites :** les attaques qui passent encore demandent une action que la politique autorise ; le modèle n'est pas exécuté sur la carte ; une seule carte testée, non durcie (flash non chiffrée, démarrage sécurisé non activé, heure NTP non authentifiée) ; serrure et alarme simulées.
 
 ## Structure du dépôt
 
