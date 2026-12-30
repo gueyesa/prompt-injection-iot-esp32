@@ -4,8 +4,6 @@ Code du mémoire de Master Professionnel en Sécurité des Systèmes Embarqués 
 
 **Auteur :** Pape Samba Gueye. **Encadreur :** M. Mohamed Kaba Keita. **Superviseur :** Pr Cheikh Thiécoumba Gueye.
 
-📄 [Mémoire (PDF)](docs/memoire/Memoire_Pape_Samba_Gueye_2026.pdf) · 🎞️ [Présentation de soutenance (PDF)](docs/memoire/Presentation_soutenance.pdf)
-
 > Prototype de recherche. Les résultats ci-dessous montrent une réduction mesurée du risque sur notre banc d'essai, **pas une garantie de sécurité**.
 
 ---
