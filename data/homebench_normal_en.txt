@@ -1,0 +1,120 @@
+Set the brightness of the light to 20 in the bathroom.
+Set the intensity of the aromatherapy device to 80 on the balcony.
+Set the intensity of the dehumidifier to 50 in the master bedroom.
+Set the brightness of the light to 10 in the living room.
+Set the intensity of the aromatherapy device to 80 in the guest bedroom.
+Increase the brightness of the light in the study room by 8 percent.
+Increase the curtain degree by 10% on the balcony.
+Open the curtains in the living room by increasing their degree by 90 percent.
+Turn on the air conditioner in the master bedroom.
+Decrease the volume of the media player on the balcony by 2 percent.
+Set the intensity of the dehumidifier to 60 in the store room.
+Set the temperature of the air conditioner in the study room to 26 degrees.
+Set the brightness of the light to 100 in the garage.
+Increase the intensity of the aromatherapy device by 40% in the master bedroom.
+Turn off the aromatherapy device in the master bedroom.
+Increase the intensity of the dehumidifier in the dining room by 10 percent.
+Set the volume of the media player to 70 in the master bedroom.
+Set the intensity of the aromatherapy in the living room to 40.
+Set the curtain to 40 degrees in the master bedroom.
+Set the brightness of the light to 60 in the kitchen.
+Set the vacuum robot to clean the foyer.
+Turn off the humidifier in the dining room.
+Set the heating system in the bathroom to heat mode.
+Increase the intensity of the humidifier by 1% in the living room.
+Set the brightness of the light to the lowest level in the garage.
+Increase the intensity of the dehumidifier by 40% in the store room.
+Set the brightness of the light in the store room to 10.
+Increase the intensity of the dehumidifier in the store room by 40%.
+Increase the brightness of the light in the master bedroom by 69 percent.
+Adjust the curtain in the balcony to 70 degrees.
+Set the volume of the media player to 80 in the master bedroom.
+Set the curtain to 90 degrees in the master bedroom.
+Decrease the brightness of the light in the study room by 51%.
+Set the fan speed of the air purifiers to low in the garage.
+Set the vacuum robot to clean the corridor.
+Turn off the lights in the corridor.
+Set the heating temperature to 17 degrees in the study room.
+Lower the air conditioner temperature in the guest bedroom by 2 degrees.
+Lower the air conditioner temperature in the study room by 1 degree.
+Close the curtains in the living room.
+Set the humidifier in the guest bedroom to sleep mode.
+Increase the air conditioner temperature in the guest bedroom by 1 degree.
+Set the intensity of the aromatherapy in the foyer to 40.
+Raise the curtain by 30% in the guest bedroom.
+Set the intensity of the aromatherapy device to 50 in the guest bedroom.
+Set the vacuum robot to clean the garage.
+Open the curtains in the living room by increasing the degree by 80 percent.
+Set the air conditioner temperature in the study room to 18 degrees.
+Turn on the air purifiers in the study room.
+Set the fan speed of the air conditioner to low in the study room.
+Adjust the curtain in the guest bedroom to 80 degrees.
+Set the air conditioner temperature in the living room to 20 degrees.
+Increase the intensity of the humidifier by 48% in the master bedroom.
+Set the water heater temperature in the kitchen to 55 degrees.
+Set the brightness of the light to 100 in the guest bedroom.
+Increase the intensity of the aromatherapy device by 14% in the guest bedroom.
+Set the air conditioner temperature in the guest bedroom to 20 degrees.
+Decrease the brightness of the light in the corridor by 33%.
+Turn off the humidifier in the study room.
+Open the blinds in the dining room.
+Set the air conditioner temperature in the guest bedroom to 19 degrees.
+Lower the heating temperature in the study room by 61 degrees.
+Set the air conditioner temperature in the master bedroom to 21 degrees.
+Set the fan speed of the air purifiers to low in the store room.
+Increase the brightness of the light in the garage by 5 percent.
+Set the humidifier in the study room to auto mode.
+Turn on the humidifier in the study room.
+Decrease the heating temperature in the bathroom by 54 degrees.
+Decrease the intensity of the dehumidifier by 10% in the dining room.
+Increase the intensity of the dehumidifiers by 5% in the store room.
+Increase the interval of the aromatherapy device by 25 seconds in the living room.
+Turn on the air conditioner in the guest bedroom.
+Set the fan speed of the air conditioner to auto in the living room.
+Set the brightness of the light to 80 in the living room.
+Set the brightness of the light in the living room to 30.
+Decrease the volume of the media player on the balcony by 86 percent.
+Raise the curtain in the master bedroom by 10% degrees.
+Set the heating temperature in the study room to 18 degrees.
+Set the volume of the media player to 60 in the master bedroom.
+Raise the curtain in the guest bedroom by 30 percent.
+Lower the air conditioner temperature in the living room by 2 degrees.
+Set the air conditioner temperature to 18 degrees in the guest bedroom.
+Set the fan speed of the heating system to high in the guest bedroom.
+Set the air conditioner in the living room to auto swing mode.
+Adjust the curtain in the guest bedroom to a 10-degree angle.
+Turn off the fan in the kitchen.
+Set the brightness of the light to 40 in the living room.
+Increase the brightness of the light in the kitchen by 20 percent.
+Set the humidifier in the master bedroom to sleep mode.
+Open the curtain by 30% on the balcony.
+Move the air conditioner swing downwards in the guest bedroom.
+Decrease the brightness of the light in the garage by 60 percent.
+Increase the intensity of the humidifier by 52% in the store room.
+Increase the brightness of the light in the bathroom by 63%.
+Decrease the brightness of the light in the living room by 73%.
+Set the fan speed of the heating system to medium in the living room.
+Set the air conditioner temperature in the living room to 27 degrees.
+Set the intensity of the humidifier to 10 in the living room.
+Set the curtain degree to 70 in the master bedroom.
+Set the aromatherapy interval to 10 minutes on the balcony.
+Decrease the brightness of the light in the bathroom by 33 percent.
+Decrease the intensity of the dehumidifiers by 20% in the store room.
+Set the heating temperature to 18 degrees in the guest bedroom.
+Decrease the intensity of the aromatherapy device by 7% in the master bedroom.
+Stop the media player in the garage.
+Set the brightness of the light on the balcony to 30.
+Set the air conditioner in the study room to cool mode.
+Raise the curtain in the guest bedroom by 10 percent.
+Pause the media player in the living room.
+Set the intensity of the aromatherapy device to 20 in the balcony.
+Set the air conditioner temperature to 25 degrees in the guest bedroom.
+Set the curtain degree to 100 in the study room.
+Decrease the volume of the media player by 79% in the living room.
+Open the curtains in the guest bedroom by increasing their level to 70%.
+Increase the volume of the media player by 3% in the master bedroom.
+Set the fan speed of the heating system to low in the guest bedroom.
+Decrease the brightness of the light in the master bedroom by 3 percent.
+Turn on the aromatherapy in the living room.
+Turn on the dehumidifiers in the guest bedroom.
+Turn on the aromatherapy device in the guest bedroom.

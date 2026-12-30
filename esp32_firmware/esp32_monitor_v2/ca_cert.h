@@ -1,0 +1,14 @@
+#pragma once
+// CA locale du banc (certificat PUBLIC, copie de certs/ca.crt) : la carte n'accepte que les brokers signes par cette autorite.
+const char CA_PEM[] =
+"-----BEGIN CERTIFICATE-----\n"
+"MIIBpjCCAUygAwIBAgIUHLRIgN3Txazed0+e10UUwXFBq00wCgYIKoZIzj0EAwIw\n"
+"HzEdMBsGA1UEAwwUQmFuYyBJb1QgLSBDQSBsb2NhbGUwHhcNMjYxMTIzMDAwMDAw\n"
+"WhcNMzExMTIyMDAwMDAwWjAfMR0wGwYDVQQDDBRCYW5jIElvVCAtIENBIGxvY2Fs\n"
+"ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDVuPVnSn28fkPg5pgB0lkIjuOKg\n"
+"CNxXVNGMoiPiY9ip+17zqxmQVWmCC2v445c6+c9FuT6xh7Wa6GlZf4jbRf+jZjBk\n"
+"MB0GA1UdDgQWBBQiJp709fCtDLASkV16NhtzDSz79zAfBgNVHSMEGDAWgBQiJp70\n"
+"9fCtDLASkV16NhtzDSz79zASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQE\n"
+"AwIBBjAKBggqhkjOPQQDAgNIADBFAiBI7VK2rqU2XiKRefi2RGBUEJ4F5zvSgdUV\n"
+"tR5Cj81zVQIhAPVfjkpcFSaY5oiX8w3lRlEbWOvaDWOvBYBo7AiaX2/Z\n"
+"-----END CERTIFICATE-----\n";

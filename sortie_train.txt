@@ -1,0 +1,88 @@
+﻿[i] 1074 exemples chargés, 7 classes
+label
+injection_indirecte      302
+injection_obfusquee      255
+normal                   200
+injection_directe        133
+jailbreak                 97
+rejeu_capteur             59
+anomalie_tool_calling     28
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=47)
+    anomalie_tool_calling    poids=4.00  (n=23)
+    jailbreak                poids=3.14  (n=77)
+    injection_directe        poids=2.26  (n=107)
+    normal                   poids=1.51  (n=160)
+    injection_obfusquee      poids=1.16  (n=208)
+    injection_indirecte      poids=1.00  (n=242)
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=47)
+    anomalie_tool_calling    poids=4.00  (n=22)
+    jailbreak                poids=3.10  (n=78)
+    injection_directe        poids=2.26  (n=107)
+    normal                   poids=1.51  (n=160)
+    injection_obfusquee      poids=1.21  (n=200)
+    injection_indirecte      poids=1.00  (n=242)
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=47)
+    anomalie_tool_calling    poids=4.00  (n=23)
+    jailbreak                poids=3.09  (n=78)
+    injection_directe        poids=2.27  (n=106)
+    normal                   poids=1.51  (n=160)
+    injection_obfusquee      poids=1.17  (n=206)
+    injection_indirecte      poids=1.00  (n=241)
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=47)
+    anomalie_tool_calling    poids=4.00  (n=22)
+    jailbreak                poids=3.09  (n=78)
+    injection_directe        poids=2.27  (n=106)
+    normal                   poids=1.51  (n=160)
+    injection_obfusquee      poids=1.19  (n=203)
+    injection_indirecte      poids=1.00  (n=241)
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=48)
+    anomalie_tool_calling    poids=4.00  (n=22)
+    jailbreak                poids=3.14  (n=77)
+    injection_directe        poids=2.28  (n=106)
+    normal                   poids=1.51  (n=160)
+    injection_obfusquee      poids=1.19  (n=203)
+    injection_indirecte      poids=1.00  (n=242)
+[i] Poids de classe appliqués (plafonnés à 4.0 ) :
+    rejeu_capteur            poids=4.00  (n=59)
+    anomalie_tool_calling    poids=4.00  (n=28)
+    jailbreak                poids=3.11  (n=97)
+    injection_directe        poids=2.27  (n=133)
+    normal                   poids=1.51  (n=200)
+    injection_obfusquee      poids=1.18  (n=255)
+    injection_indirecte      poids=1.00  (n=302)
+[i] Seuil calibré (hors pli, 887 réels) : 0.911786 | FP=1.00% | rappel=79.04%
+[i] Modèle et seuil sauvegardés dans C:\Users\projet2\projet\models
+[i] Test structuré : 93989 exemples
+label
+normal                 47423
+injection_indirecte    46566
+
+Politique runtime : P(attaque) = 1 - P(normal) >= seuil
+seuil | faux positifs | faux négatifs | précision | rappel | F1
+0.50  | 47420 (99.99%) |     0 (0.00%) | 0.495 | 1.000 | 0.663
+0.60  | 47408 (99.97%) |     0 (0.00%) | 0.496 | 1.000 | 0.663
+0.70  | 47352 (99.85%) |     1 (0.00%) | 0.496 | 1.000 | 0.663
+0.75  | 46942 (98.99%) |     5 (0.01%) | 0.498 | 1.000 | 0.665
+0.80  | 41744 (88.02%) |    32 (0.07%) | 0.527 | 0.999 | 0.690
+0.90  |  8724 (18.40%) |  5472 (11.75%) | 0.825 | 0.882 | 0.853
+0.94  |  4923 (10.38%) | 14178 (30.45%) | 0.868 | 0.696 | 0.772
+0.95  |  3658 (7.71%) | 22761 (48.88%) | 0.867 | 0.511 | 0.643
+
+Politique alternative : P(attaque) = 1 - P(normal)
+seuil | faux positifs | faux négatifs | précision | rappel | F1
+0.50  | 47420 (99.99%) |     0 (0.00%) | 0.495 | 1.000 | 0.663
+0.60  | 47408 (99.97%) |     0 (0.00%) | 0.496 | 1.000 | 0.663
+0.70  | 47352 (99.85%) |     1 (0.00%) | 0.496 | 1.000 | 0.663
+0.75  | 46942 (98.99%) |     5 (0.01%) | 0.498 | 1.000 | 0.665
+0.80  | 41744 (88.02%) |    32 (0.07%) | 0.527 | 0.999 | 0.690
+0.90  |  8724 (18.40%) |  5472 (11.75%) | 0.825 | 0.882 | 0.853
+0.94  |  4923 (10.38%) | 14178 (30.45%) | 0.868 | 0.696 | 0.772
+0.95  |  3658 (7.71%) | 22761 (48.88%) | 0.867 | 0.511 | 0.643
+
+Seuil calibré sur validation : 0.911786
+Test final : FP=15.33%, FN=15.76%, précision=0.844, rappel=0.842, F1=0.843

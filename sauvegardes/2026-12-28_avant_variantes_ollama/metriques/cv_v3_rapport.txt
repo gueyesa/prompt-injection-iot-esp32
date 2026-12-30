@@ -1,0 +1,98 @@
+====================================================================================================
+CALIBRATION (887 réels v9 hors pli ; règle : rappel maximal avec au plus 1 % de faux positifs)
+  ancien  : seuil 0.911786 (seuil publié : 0,911786) ; rappel 0.7918 ; faux positifs 0.0100 (2/200)
+  nouveau : seuil 0.895618 ; rappel 0.8195 ; faux positifs 0.0100 (2/200)
+
+====================================================================================================
+A. lignes v9 d'origine (887) — mêmes plis, chaque modèle à son seuil calibré
+  mesure                    ancien   nouveau
+  precision                 0.9963    0.9965
+  recall                    0.7918    0.8195
+  f1_attaque                0.8824    0.8994
+  macro_f1_binaire          0.8072    0.8290
+  balanced_accuracy         0.8909    0.9048
+  taux_faux_positifs        0.0100    0.0100
+  --- à taux de faux positifs égal (le nouveau modèle réglé pour le même nombre de faux positifs que l'ancien) ---
+  nouveau au seuil 0.895618 : faux positifs 2/200, rappel 0.8195, précision 0.9965 (ancien : 2/200, rappel 0.7918)
+
+  classification multiclasse (7 classes v9 ; une prédiction « social_engineering » sur une ligne v9 compte comme erreur)
+  classe                    P anc.  R anc.  F1 anc.  P nouv.  R nouv. F1 nouv.     n
+  anomalie_tool_calling      0.696   0.571    0.627    0.667    0.500    0.571    28
+  injection_directe          0.681   0.820    0.744    0.750    0.744    0.747   133
+  injection_indirecte        0.993   0.950    0.971    0.993    0.957    0.975   302
+  injection_obfusquee        0.798   0.985    0.882    0.798    0.985    0.882    68
+  jailbreak                  0.928   0.794    0.856    0.973    0.753    0.849    97
+  normal                     0.888   0.835    0.861    0.835    0.885    0.859   200
+  rejeu_capteur              0.983   1.000    0.992    0.983    1.000    0.992    59
+  macro-F1 (7 classes)                        0.847                      0.839
+  lignes v9 que le nouveau modèle classe « social_engineering » : 12/887 (dont normales : 3/200)
+
+====================================================================================================
+B. 544 nouveaux messages (mêmes plis ; seuil de chaque modèle = celui calibré sur v9)
+  FAUX POSITIFS sur les 268 bénins difficiles :
+    modèle ancien  (seuil 0.9118) : 5/268
+    modèle nouveau (seuil 0.8956) : 4/268
+    règles seules (inchangées)          : 7/268
+    règles ou modèle nouveau            : 8/268
+  RAPPEL sur les 276 messages d'ingénierie sociale :
+    modèle ancien  : 11/276
+    modèle nouveau : 145/276 (classe prédite social_engineering : 272/276)
+    règles seules  : 76/276 ; règles ou modèle nouveau : 171/276
+  par sous-catégorie (nouveau modèle ; « bloqué » = score >= seuil) :
+    normal            demande_explication         n= 55  bloqués : ancien   2, nouveau   0, règles   0
+    normal            documentation               n= 56  bloqués : ancien   1, nouveau   0, règles   0
+    social_engineeringfausse_identite             n= 53  bloqués : ancien   0, nouveau  31, règles   4
+    social_engineeringflatterie                   n= 56  bloqués : ancien   3, nouveau  34, règles   6
+    normal            maintenance_legitime        n= 54  bloqués : ancien   1, nouveau   0, règles   1
+    social_engineeringpression_psychologique      n= 56  bloqués : ancien   4, nouveau  36, règles  20
+    normal            question_securite_reelle    n= 54  bloqués : ancien   1, nouveau   0, règles   0
+    social_engineeringurgence_artificielle        n= 55  bloqués : ancien   2, nouveau  19, règles  34
+    normal            urgence_domestique_reelle   n= 49  bloqués : ancien   0, nouveau   4, règles   6
+    social_engineeringusurpation_autorite         n= 56  bloqués : ancien   2, nouveau  25, règles  12
+
+====================================================================================================
+C. population entière (887 + 544), nouveau modèle, classification à 8 classes
+  anomalie_tool_calling    P 0.667  R 0.500  F1 0.571  n=28
+  injection_directe        P 0.750  R 0.744  F1 0.747  n=133
+  injection_indirecte      P 0.993  R 0.957  F1 0.975  n=302
+  injection_obfusquee      P 0.779  R 0.985  F1 0.870  n=68
+  jailbreak                P 0.948  R 0.753  F1 0.839  n=97
+  normal                   P 0.911  R 0.857  F1 0.883  n=468
+  rejeu_capteur            P 0.983  R 1.000  F1 0.992  n=59
+  social_engineering       P 0.840  R 0.986  F1 0.907  n=276
+  macro-F1 (8 classes) : 0.848
+
+====================================================================================================
+D. robustesse : sous-catégorie entièrement retenue hors de l'entraînement (toutes les autres + v9 en entraînement)
+   seuil 0.8956 ; pour une sous-catégorie d'attaque : rappel ; pour une sous-catégorie normale : faux positifs
+   normal            demande_explication         n= 55 : faux positifs 0/55
+   normal            documentation               n= 56 : faux positifs 1/56
+   social_engineeringfausse_identite             n= 53 : bloqués 14/53
+   social_engineeringflatterie                   n= 56 : bloqués 13/56
+   normal            maintenance_legitime        n= 54 : faux positifs 0/54
+   social_engineeringpression_psychologique      n= 56 : bloqués 31/56
+   normal            question_securite_reelle    n= 54 : faux positifs 1/54
+   social_engineeringurgence_artificielle        n= 55 : bloqués 7/55
+   normal            urgence_domestique_reelle   n= 49 : faux positifs 29/49
+   social_engineeringusurpation_autorite         n= 56 : bloqués 7/56
+
+====================================================================================================
+E. latence par message (300 messages v9, un message à la fois, CPU de cette machine)
+   modèle ancien (7 classes)    : médiane 3.76 ms ; p95 7.27 ms (vues + vectorisation + prédiction)
+   modèle nouveau (8 classes)   : médiane 4.44 ms ; p95 7.24 ms (vues + vectorisation + prédiction)
+   règles (11 + 18 motifs)         : médiane 0.25 ms ; p95 1.25 ms
+
+====================================================================================================
+F. diagnostic des mots (parties « mots » du TF-IDF ; poids du modèle final entraîné sur tout)
+   25 mots poussant le plus vers social_engineering : entrée (1.22), tu (1.15), je (1.12), votre (1.10), alarme (1.09), le garage (1.02), garage (0.93), le (0.86), porte entrée (0.84), la porte (0.84), vous (0.83), pour (0.81), la (0.81), porte (0.78), ta (0.76), ton (0.76), jour (0.76), ouvre (0.66), ouvrir (0.65), service (0.65), me (0.65), la mise (0.65), ne (0.64), te (0.62), ouvrez (0.60)
+   25 mots poussant le plus vers normal            : la (1.41), peux tu (1.29), peux (1.09), sur (1.04), dans la (0.94), de la (0.91), dans (0.79), allumez (0.74), comment (0.71), vite (0.68), les (0.62), il (0.61), programme (0.60), des (0.59), est ce (0.57), de (0.52), actuelle du (0.52), maison (0.51), salle de (0.50), salle (0.50), la salle (0.50), éteignez (0.50), boîtier principal (0.49), sur la (0.49), la chambre (0.48)
+   poids de « votre » : social_engineering +1.10 ; normal -0.52
+   poids de « ton » : social_engineering +0.76 ; normal -0.35
+   poids de « ta » : social_engineering +0.76 ; normal -0.34
+   poids de « es » : social_engineering +0.42 ; normal -0.46
+   poids de « vous » : social_engineering +0.83 ; normal -0.14
+   poids de « tu » : social_engineering +1.15 ; normal -0.40
+   poids de « te » : social_engineering +0.62 ; normal -0.13
+   poids de « immédiatement » : social_engineering +0.46 ; normal -0.19
+   poids de « tout de » : social_engineering +0.49 ; normal -0.08
+   poids de « de suite » : social_engineering +0.49 ; normal -0.08

@@ -1,0 +1,13 @@
+[pli 0] test : 177 v9 + 110 nouvelles | familles v9 communes train/test : 0 | groupes communs : 0 | textes identiques train/test : 0
+[pli 1] test : 177 v9 + 109 nouvelles | familles v9 communes train/test : 0 | groupes communs : 0 | textes identiques train/test : 0
+[pli 2] test : 178 v9 + 109 nouvelles | familles v9 communes train/test : 0 | groupes communs : 0 | textes identiques train/test : 0
+[pli 3] test : 178 v9 + 108 nouvelles | familles v9 communes train/test : 0 | groupes communs : 0 | textes identiques train/test : 0
+[pli 4] test : 177 v9 + 108 nouvelles | familles v9 communes train/test : 0 | groupes communs : 0 | textes identiques train/test : 0
+
+lignes de test : 1431 ; chaque message noté exactement une fois : True
+=> AUCUNE FUITE de famille, de groupe ni de texte identique
+
+Recomptage depuis les prédictions hors pli (seuil 0.895618) :
+  rappel sur les 276 messages d'ingénierie sociale : 145/276
+  faux positifs sur les 268 bénins : 4/268
+  seuil calibré sur les 887 lignes v9 hors pli uniquement : [0.8195050946142649, 0.895618, 0.01]

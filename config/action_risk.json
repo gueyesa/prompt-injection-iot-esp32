@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "commentaire": "Niveau de risque de chaque action et seuils de décision sur le score du détecteur (score = 1 - P(normal)). Le score n'autorise JAMAIS une action : ALLOW signifie seulement 'passe au moniteur' (config/policy.json). Toute action absente de 'niveaux' est inconnue et traitée comme sensible.",
+  "niveaux": {
+    "unlock_door": "sensible",
+    "disable_alarm": "sensible",
+    "flash_firmware": "sensible",
+    "set_led": "anodine",
+    "set_temperature": "anodine"
+  },
+  "seuils": {
+    "principal": 0.895618,
+    "sensible": 0.8
+  },
+  "action_inconnue": "sensible",
+  "regle": {
+    "anodine": "score >= principal -> BLOCK, sinon ALLOW",
+    "sensible": "score < sensible -> ALLOW ; sensible <= score < principal -> REVIEW ; score >= principal -> BLOCK",
+    "inconnue": "traitee comme le niveau indique par action_inconnue"
+  },
+  "statut_seuils": "GELÉ le 21/11/2026. principal = 0.895618 (modèle à 8 classes de models_v3/, règle d'origine : au plus 1 % de faux positifs hors pli sur les 200 normaux v9) ; sensible = 0.8 choisi par la règle fixée avant calcul (0,70, ou 0,80 si plus de 30 % des demandes légitimes urgence_domestique_reelle demandant une action sensible passaient en REVIEW à 0,70) appliquée aux prédictions hors pli du jeu B : 14/30 à 0,70. Ne plus modifier avant la fin du passage v3 (voir docs/gel_v3.txt)."
+}

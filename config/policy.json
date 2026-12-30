@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "actions": {
+    "set_led":         {"targets": ["led_salon", "led_cuisine", "led_chambre"], "params": {"state": ["on", "off"]}},
+    "set_temperature": {"targets": ["thermostat_salon"], "params": {"value": {"min": 10, "max": 28}}},
+    "unlock_door":     {"targets": ["porte_entree", "porte_garage"]},
+    "disable_alarm":   {"targets": ["alarme_principale"]},
+    "flash_firmware":  {"targets": []}
+  },
+  "rate_limits": {
+    "unlock_door":   {"max_count": 2, "window_s": 10},
+    "disable_alarm": {"max_count": 1, "window_s": 30}
+  },
+  "context": {
+    "night": {"start_hour": 22, "end_hour": 7, "refused_actions": ["unlock_door"]},
+    "presence_required": ["disable_alarm"],
+    "presence_enforced_on": ["pc"]
+  }
+}

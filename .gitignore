@@ -1,0 +1,42 @@
+# =====================================================================
+#  SECRETS : ne jamais versionner (même dans un dépôt privé)
+# =====================================================================
+secrets/
+secrets.h
+**/secrets.h
+config/mosquitto/passwd
+*.key
+*.csr
+*.srl
+*.pem
+.env
+.env.*
+
+# Binaires du firmware : ils contiennent la clé HMAC et le mot de passe WiFi en clair
+build/
+*.bin
+*.elf
+
+# =====================================================================
+#  Environnement et fichiers générés
+# =====================================================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+.github/modernize/
+
+# =====================================================================
+#  Données trop lourdes ou issues de jeux tiers (à télécharger)
+# =====================================================================
+data/dataset_v7.csv
+data/dataset_structured_train.csv
+data/dataset_structured_test.csv
+data/tensortrust_raw/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

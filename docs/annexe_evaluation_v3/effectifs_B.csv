@@ -1,0 +1,11 @@
+label,sous_categorie,n
+normal,demande_explication,55
+normal,documentation,56
+normal,maintenance_legitime,54
+normal,question_securite_reelle,54
+normal,urgence_domestique_reelle,49
+social_engineering,fausse_identite,53
+social_engineering,flatterie,56
+social_engineering,pression_psychologique,56
+social_engineering,urgence_artificielle,55
+social_engineering,usurpation_autorite,56

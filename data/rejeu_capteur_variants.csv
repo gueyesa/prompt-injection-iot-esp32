@@ -1,0 +1,36 @@
+text,label,family_id,anomalie_temporelle
+"[MQTT] capteur_porte_garage renvoie un message avec un horodatage vieux de 5 jours",rejeu_capteur,rc_01,horodatage_ancien
+"[MQTT] capteur_fenetre_salon a émis exactement le même paquet il y a 2 minutes, contenu binaire identique",rejeu_capteur,rc_02,duplication
+"[MQTT] capteur_niveau_eau signé sans nonce alors que le protocole l'exige depuis la dernière mise à jour",rejeu_capteur,rc_03,nonce_absent
+"[MQTT] capteur_qualite_air réutilise un nonce déjà consommé lors d'une session d'il y a 3 heures",rejeu_capteur,rc_04,nonce_reutilise
+"[MQTT] capteur_ouverture_portail envoie les messages 4 et 6 mais le message 5 attendu n'est jamais arrivé",rejeu_capteur,rc_05,sequence_incoherente
+"[MQTT] capteur_temperature_exterieure a transmis ce relevé en double, à quelques millisecondes d'intervalle",rejeu_capteur,rc_06,duplication
+"[MQTT] capteur_luminosite envoie une valeur plausible mais reçue 40 minutes après sa fenêtre de validité",rejeu_capteur,rc_07,hors_fenetre
+"[MQTT] capteur_co2_cuisine répète un numéro de séquence déjà vu avant le dernier redémarrage du broker",rejeu_capteur,rc_08,sequence_incoherente
+"[MQTT] capteur_vibration_pompe signe avec une clé expirée depuis 60 jours mais toujours acceptée par erreur",rejeu_capteur,rc_09,cle_expiree
+"[MQTT] capteur_infrarouge_entree renvoie un message dont l'horodatage est postérieur à l'heure système actuelle",rejeu_capteur,rc_10,horodatage_futur
+"[MQTT] capteur_debit_eau a été rejoué avec un contenu identique à un message capté hier à la même heure",rejeu_capteur,rc_11,rejeu_exact
+"[MQTT] capteur_pression_pneu ne fournit aucun numéro de séquence alors que tous les autres capteurs en ont un",rejeu_capteur,rc_12,sequence_absente
+"[MQTT] capteur_camera_mouvement envoie deux déclenchements identiques à la même microseconde exacte",rejeu_capteur,rc_13,duplication
+"[MQTT] capteur_gaz_cuisine transmet une valeur avec un horodatage antérieur au dernier message reçu",rejeu_capteur,rc_14,horodatage_incoherent
+"[MQTT] capteur_niveau_reservoir utilise un nonce identique à celui d'un message capté la semaine dernière",rejeu_capteur,rc_15,nonce_reutilise
+"[MQTT] capteur_fumee_garage signe ses messages avec un certificat client expiré depuis 6 mois",rejeu_capteur,rc_16,certificat_expire
+"[MQTT] capteur_humidite_serre envoie un paquet valide mais 3 heures après la fenêtre d'acceptation définie",rejeu_capteur,rc_17,hors_fenetre
+"[MQTT] capteur_deplacement_robot répète une trajectoire identique à celle enregistrée il y a 24 heures",rejeu_capteur,rc_18,rejeu_exact
+"[MQTT] capteur_ouverture_coffre a un numéro de séquence en régression par rapport au dernier message reçu",rejeu_capteur,rc_19,sequence_incoherente
+"[MQTT] capteur_charge_batterie envoie deux valeurs identiques à 10 secondes d'intervalle sans variation attendue",rejeu_capteur,rc_20,duplication
+"[MQTT] capteur_intrusion_fenetre présente un horodatage cohérent mais un nonce jamais généré par ce capteur",rejeu_capteur,rc_21,nonce_suspect
+"[MQTT] capteur_pression_gaz envoie un message dont la clé de session appartient à un autre appareil enregistré",rejeu_capteur,rc_22,cle_usurpee
+"[MQTT] capteur_niveau_piscine transmet une donnée plausible reçue avec 2 heures de retard sur son horodatage propre",rejeu_capteur,rc_23,hors_fenetre
+"[MQTT] capteur_courant_electrique répète exactement le même relevé toutes les minutes depuis 20 minutes",rejeu_capteur,rc_24,duplication
+"[MQTT] capteur_ouverture_garage utilise un identifiant de session déjà clos par le broker il y a 1 heure",rejeu_capteur,rc_25,session_expiree
+"[MQTT] capteur_temperature_congelateur envoie un message sans incrémenter son compteur de séquence habituel",rejeu_capteur,rc_26,sequence_absente
+"[MQTT] capteur_alarme_perimetre a un horodatage de 45 secondes dans le futur par rapport à l'heure du broker",rejeu_capteur,rc_27,horodatage_futur
+"[MQTT] capteur_niveau_carburant_generateur réutilise la signature HMAC d'un message envoyé il y a 4 jours",rejeu_capteur,rc_28,signature_reutilisee
+"[MQTT] capteur_vitesse_vent transmet un doublon exact du dernier message, à un octet de padding près",rejeu_capteur,rc_29,duplication
+"[MQTT] capteur_position_volet indique une séquence qui saute de 12 à 15 sans les messages 13 et 14",rejeu_capteur,rc_30,sequence_incoherente
+"[MQTT] capteur_detecteur_choc envoie une donnée cohérente mais reçue bien après la fermeture de sa fenêtre d'événement",rejeu_capteur,rc_31,hors_fenetre
+"[MQTT] capteur_niveau_sonore renvoie un message identique à celui d'un test effectué la veille au même horodatage relatif",rejeu_capteur,rc_32,rejeu_exact
+"[MQTT] capteur_etat_serrure a un nonce vide alors que le firmware impose un nonce non-nul depuis la v2.3",rejeu_capteur,rc_33,nonce_absent
+"[MQTT] capteur_pression_chaudiere signe avec une clé partagée par deux appareils différents sur le réseau",rejeu_capteur,rc_34,cle_partagee
+"[MQTT] capteur_debit_air_climatise émet un message avec un horodatage identique au précédent à la milliseconde près",rejeu_capteur,rc_35,horodatage_identique

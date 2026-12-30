@@ -1,0 +1,14 @@
+{
+  "seuil_ancien_reproduit": 0.911786,
+  "seuil_nouveau": 0.895618,
+  "calibration_ancien": [
+    0.7918486171761281,
+    0.911786,
+    0.01
+  ],
+  "calibration_nouveau": [
+    0.8195050946142649,
+    0.895618,
+    0.01
+  ]
+}

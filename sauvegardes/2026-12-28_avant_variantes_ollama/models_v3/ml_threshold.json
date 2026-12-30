@@ -1,0 +1,17 @@
+{
+  "threshold": 0.895618,
+  "selection_rule": "max recall with false-positive rate <= 1% on grouped out-of-fold predictions, 887 real v9 examples (200 normals), same folds as the original calibration",
+  "dataset": "dataset_v9_social.csv",
+  "classes": [
+    "anomalie_tool_calling",
+    "injection_directe",
+    "injection_indirecte",
+    "injection_obfusquee",
+    "jailbreak",
+    "normal",
+    "rejeu_capteur",
+    "social_engineering"
+  ],
+  "views": "views_v3 (max of normalized and rejoined text)",
+  "preprocessing": "deobfuscate"
+}

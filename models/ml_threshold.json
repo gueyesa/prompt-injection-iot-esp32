@@ -1,0 +1,10 @@
+{
+  "threshold": 0.911786,
+  "oof_false_positive_rate": 0.01,
+  "oof_recall": 0.7903930131004366,
+  "oof_size": 887,
+  "oof_normal": 200,
+  "selection_rule": "max recall with false-positive rate <= 1% on grouped out-of-fold predictions (real examples only)",
+  "dataset": "dataset_v9.csv",
+  "preprocessing": "deobfuscate"
+}

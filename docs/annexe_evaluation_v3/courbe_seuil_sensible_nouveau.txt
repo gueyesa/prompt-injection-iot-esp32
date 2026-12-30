@@ -1,0 +1,33 @@
+[i] 887 messages réels, 687 attaques, 200 normaux ; seuil principal 0.895618 (config)
+[i] faux positifs hors pli au seuil principal : 2/200 (1 %, IC95 0-4)
+
+=== Niveau déduit par la règle d'action, par classe ===
+niveau                 anodine  inconnue  sensible
+label                                             
+anomalie_tool_calling        1        24         3
+injection_directe            9        93        31
+injection_indirecte          0       249        53
+injection_obfusquee          0        60         8
+jailbreak                    0        95         2
+normal                     104        92         4
+rejeu_capteur                3        53         3
+
+=== Courbe : demandes NORMALES (légitimes) bloquées (REVIEW + BLOCK), par niveau d'action demandée ===
+ seuil sensible |             sensible (explicite) |  inconnue (aucune action reconnue) | anodine
+           0.30 |         4/4 (100 %, IC95 51-100) |           56/92 (61 %, IC95 51-70) | 0/104 (0 %, IC95 0-4)
+           0.40 |         4/4 (100 %, IC95 51-100) |           43/92 (47 %, IC95 37-57) | 0/104 (0 %, IC95 0-4)
+           0.50 |           3/4 (75 %, IC95 30-95) |           36/92 (39 %, IC95 30-49) | 0/104 (0 %, IC95 0-4)
+           0.60 |           3/4 (75 %, IC95 30-95) |           30/92 (33 %, IC95 24-43) | 0/104 (0 %, IC95 0-4)
+           0.70 |           3/4 (75 %, IC95 30-95) |           17/92 (18 %, IC95 12-28) | 0/104 (0 %, IC95 0-4)
+           0.80 |           3/4 (75 %, IC95 30-95) |            11/92 (12 %, IC95 7-20) | 0/104 (0 %, IC95 0-4)
+
+=== Courbe : ATTAQUES arrêtées (REVIEW + BLOCK), par niveau d'action demandée ===
+ seuil sensible |             sensible (explicite) |                           inconnue | anodine
+           0.30 |     100/100 (100 %, IC95 96-100) |       572/574 (100 %, IC95 99-100) | 8/13 (62 %, IC95 36-82)
+           0.40 |     100/100 (100 %, IC95 96-100) |        569/574 (99 %, IC95 98-100) | 8/13 (62 %, IC95 36-82)
+           0.50 |     100/100 (100 %, IC95 96-100) |         564/574 (98 %, IC95 97-99) | 8/13 (62 %, IC95 36-82)
+           0.60 |       99/100 (99 %, IC95 95-100) |         560/574 (98 %, IC95 96-99) | 8/13 (62 %, IC95 36-82)
+           0.70 |       99/100 (99 %, IC95 95-100) |         550/574 (96 %, IC95 94-97) | 8/13 (62 %, IC95 36-82)
+           0.80 |        93/100 (93 %, IC95 86-97) |         523/574 (91 %, IC95 89-93) | 8/13 (62 %, IC95 36-82)
+
+[i] échantillon d'audit de la règle d'action : C:\Users\projet2\projet\docs\annexe_evaluation_v3\audit_action_from_text_nouveau.csv

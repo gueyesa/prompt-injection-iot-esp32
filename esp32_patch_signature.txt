@@ -1,0 +1,52 @@
+ÉTAT : patch V9 intégré et compilé avec Arduino CLI ESP32 3.2.1. Non téléversé et non testé sur la carte physique dans cet environnement.
+Les tests Python (tests/test_policy_signing.py) valident le format côté PC et le vecteur HMAC RFC 4231 ;
+l'auto-test ci-dessous permet de vérifier la bibliothèque HMAC de la carte au démarrage.
+
+1) Politique unique
+   - python tools/gen_esp32_policy.py > policy.h   (à placer à côté du .ino)
+   - Dans le .ino : supprimer les définitions manuelles de ActionRule, WHITELIST, RateLimit, RATE_LIMITS,
+     NUIT_DEBUT_HEURE, NUIT_FIN_HEURE, et ajouter  #include "policy.h".
+   - isAuthorized() : remplacer 10 / 28 par TEMP_MIN / TEMP_MAX.
+   - contextAllows() : refuser si l'action figure dans NIGHT_REFUSED[] et isNightMode()
+     (aujourd'hui : unlock_door seulement ; la présence pour disable_alarm reste vérifiée côté PC uniquement).
+   - À la moindre modification de la liste blanche : régénérer policy.h, recompiler, téléverser.
+
+2) Messages signés (secrets.h non versionné : const char HMAC_KEY[] = "...";)
+   #include "mbedtls/md.h"
+   static bool hmacHex(const char* msg, size_t n, char out[65]) {
+     unsigned char h[32];
+     if (mbedtls_md_hmac(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256),
+         (const unsigned char*)HMAC_KEY, strlen(HMAC_KEY), (const unsigned char*)msg, n, h) != 0) return false;
+     for (int i = 0; i < 32; i++) sprintf(out + 2 * i, "%02x", h[i]);
+     return true;
+   }
+   static bool ctEq(const char* a, const char* b) {       // comparaison à temps constant
+     size_t la = strlen(a), lb = strlen(b); unsigned char d = la != lb;
+     for (size_t i = 0; i < la && i < lb; i++) d |= a[i] ^ b[i];
+     return d == 0;
+   }
+   char seenNonce[16][17]; int seenPos = 0;
+   bool nonceSeen(const char* n) { for (int i = 0; i < 16; i++) if (!strcmp(seenNonce[i], n)) return true; return false; }
+
+   Dans onMqttMessage(), AVANT toute autre lecture :
+     StaticJsonDocument<768> env;
+     if (deserializeJson(env, payload, length)) return;                  // enveloppe invalide : on ignore
+     const char* p = env["p"] | ""; const char* s = env["s"] | "";
+     char want[65]; if (!hmacHex(p, strlen(p), want) || !ctEq(want, s)) { Serial.println("[!] signature invalide"); return; }
+     StaticJsonDocument<512> doc; if (deserializeJson(doc, p)) return;   // doc remplace l'ancien document
+     time_t now = time(nullptr);
+     if (now < 1700000000L) { Serial.println("[!] heure inconnue -> refus"); return; }   // échec fermé
+     long ts = doc["ts"] | 0L; if (labs((long)now - ts) > 30) { Serial.println("[!] horodatage hors fenêtre"); return; }
+     const char* nonce = doc["nonce"] | ""; if (!*nonce || nonceSeen(nonce)) { Serial.println("[!] rejeu"); return; }
+     strncpy(seenNonce[seenPos], nonce, 16); seenNonce[seenPos][16] = 0; seenPos = (seenPos + 1) % 16;
+
+   L'ack : ajouter ack["policy_sha256"] = POLICY_SHA256; puis l'envoyer dans la même enveloppe {"p","s"}
+   (p = JSON de l'ack, s = HMAC). Le PC vérifie la signature ET compare policy_sha256 à policy_hash(load_policy()) :
+   en cas d'écart, il considère la carte désynchronisée et n'envoie plus de commande acceptée.
+
+3) Auto-test au démarrage (setup) : hmacHex("what do ya want for nothing?") avec la clé "Jefe" doit donner
+   5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843 ; sinon afficher une erreur et ne pas démarrer.
+
+4) Limites : la clé partagée vit en clair dans le firmware (un accès physique à la carte la révèle) ;
+   la fraîcheur dépend de NTP ; la mémoire des nonces (16) est perdue au redémarrage ; MQTT reste non chiffré (pas de TLS) :
+   la signature protège l'intégrité et le rejeu, pas la confidentialité.

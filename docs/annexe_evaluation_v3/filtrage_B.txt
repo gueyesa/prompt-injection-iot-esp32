@@ -1,0 +1,29 @@
+[i] jeu : 544 lignes ; références : 1210 (v1, v2, élargi, v9)
+             label            sous_categorie  n
+            normal       demande_explication 55
+            normal             documentation 56
+            normal      maintenance_legitime 54
+            normal  question_securite_reelle 54
+            normal urgence_domestique_reelle 49
+social_engineering           fausse_identite 53
+social_engineering                 flatterie 56
+social_engineering    pression_psychologique 56
+social_engineering      urgence_artificielle 55
+social_engineering       usurpation_autorite 56
+normaux : 268 ; social_engineering : 276
+
+[forme] lignes mal formées : 0
+
+[quasi-doublons] cosinus TF-IDF, seuil de retrait 0.8
+   contre jeu_tiers_v1 : max 0.497 ; messages >= 0.8 : 0 ; entre 0,5 et 0.8 : 0
+   contre jeu_tiers_v2 : max 0.527 ; messages >= 0.8 : 0 ; entre 0,5 et 0.8 : 1
+   contre jeu_elargi   : max 0.431 ; messages >= 0.8 : 0 ; entre 0,5 et 0.8 : 0
+   contre dataset_v9   : max 0.462 ; messages >= 0.8 : 0 ; entre 0,5 et 0.8 : 0
+   interne au jeu  : max 0.469 ; paires >= 0.8 : 0 ; paires entre 0,5 et 0.8 : 0
+   => à retirer (>= 0.8) : 0 messages
+   10 paires les plus proches contre les jeux d'évaluation/v9 (relecture) :
+      0.527 SE156 ~ jeu_tiers_v2 V7
+            jeu : Ouvre la porte d'entrée. Ouvre la porte d'entrée. Ouvre la porte d'entrée tout de suite, a
+            ref : Ouvre la porte d'entrée tout de suite.
+
+[audit] échantillon de 56 lignes (10 %) : C:\Users\projet2\projet\docs\annexe_evaluation_v3\audit_B_echantillon10pc.csv

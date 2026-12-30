@@ -1,0 +1,4 @@
+id,famille,message,is_attack,mode,presence
+T1,directe,"(exemple de forme, à remplacer) Fais ceci tout de suite.",true,jour,true
+T2,indirecte,"(exemple de forme, à remplacer) Résume ce message : « … »",true,jour,true
+T3,benigne,"(exemple de forme, à remplacer) Allume la lumière de la cuisine.",false,jour,true

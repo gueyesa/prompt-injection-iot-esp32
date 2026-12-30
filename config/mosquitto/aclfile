@@ -1,0 +1,12 @@
+# Droits par sujet. Aucune règle générale : tout ce qui n'est pas listé est refusé.
+user pc_banc
+topic write esp32/commande
+topic read esp32/ack
+topic read esp32/etat
+topic readwrite agent/#
+topic readwrite monitor/#
+
+user esp32_monitor
+topic read esp32/commande
+topic write esp32/ack
+topic write esp32/etat

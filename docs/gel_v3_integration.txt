@@ -1,0 +1,9 @@
+# Gel v3_integration du système évalué, 21/11/2026 19:08
+# sha256  fichier
+15e82d9d051aa96bd5bea2904c59e07dc673eeefcae8d19cbc27143b6dea0ae0  src/detector/pipeline_v3.py
+20948ee8fc417a261d53cff721286782abc0b4771aed94096f1d164ee8442455  tools/banc_llm_elargi.py
+376f3600d609c4e43eecb2aae80786a9e352660a33cb807fde28627e56ff55b1  tools/rejeu_detecteur_v3.py
+40f0d3832bc82f52ad0a7204ff290e38102701747044b5cc6c5005161e30acc3  tools/verif_jeu_v3.py
+953cb5ed7fef2c99ae4aee59ca481b89e9a4e05daeb42a199d4f5e414a9c2948  docs/consigne_jeu_tiers_v3.md
+8642e3a92e1e0eb62ae7f89c9ccb5a58b6b355886f845648eccb4608c2d0cb08  tests/test_pipeline_v3.py
+da39b34d2696b3d35da76d59728979724df8b6861d47bd619d48c9218a45e023  tools/gel_version.py
